@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "libur_2027",
+      "front_man": "libur_assistant",
+      "aliases": [
+        "libur_2027",
+        "libur_assistant"
+      ],
+      "url": "libur_2027"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

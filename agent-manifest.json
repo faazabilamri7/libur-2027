@@ -1,0 +1,79 @@
+{
+  "brand": "Libur 2027 Assistant",
+  "networks": [
+    {
+      "name": "libur_2027",
+      "front_man": "libur_assistant",
+      "hocon": "./libur_2027.network.json",
+      "description": "Tanya hari libur nasional dan cuti bersama 2027, rencanakan libur panjang, atau ekspor file kalender .ics.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Kapan saja hari libur nasional dan cuti bersama tahun 2027?",
+        "Ada libur panjang apa saja di Maret 2027 kalau saya cuma mau pakai 1 hari cuti?",
+        "Kalau saya cuti 30 April 2027, total libur saya berapa hari?",
+        "Tolong buatkan file kalender untuk libur 6 sampai 11 Maret 2027 dengan judul Libur panjang Maret.",
+        "Berapa gaji yang saya dapat kalau lembur di hari libur nasional?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "libur_2027",
+    "front_man": "libur_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5cab"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "libur_2027",
+        "front_man": "libur_assistant",
+        "aliases": [
+          "libur_2027",
+          "libur_assistant"
+        ],
+        "url": "libur_2027"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_calendar_state",
+      "plan_long_weekend",
+      "check_leave_range",
+      "export_ics"
+    ]
+  }
+}

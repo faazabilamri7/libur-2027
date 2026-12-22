@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Libur 2027 — kalender libur nasional dan cuti bersama</title>
+    <meta name="description" content="Kalender libur nasional dan cuti bersama 2027 dari SKB 3 Menteri, dengan perencana cuti panjang. Asisten AI berjalan di browser dengan API key Anda sendiri.">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Libur 2027</h1>
+      <p>Kalender hari libur nasional dan cuti bersama Indonesia 2027, plus asisten yang bisa menghitung jatah cuti untuk libur panjang.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="sumber-heading">
+        <h2 id="sumber-heading">Sumber</h2>
+        <p>
+          18 hari libur nasional dan 8 hari cuti bersama, dari
+          <a href="https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027" rel="noopener">SKB 3 Menteri No. 1205/3/2 Tahun 2026</a>,
+          ditetapkan 15 September 2026. Data di halaman ini disalin 22 Desember 2026.
+        </p>
+      </section>
+
+      <section aria-labelledby="kalender-heading">
+        <h2 id="kalender-heading">Kalender 2027</h2>
+        <div id="calendar" class="calendar"></div>
+      </section>
+
+      <section aria-labelledby="rencana-heading">
+        <h2 id="rencana-heading">Rencana libur panjang</h2>
+        <p>Pilih jumlah hari cuti yang mau dipakai. Hari libur nasional dan akhir pekan gratis; cuti bersama dihitung sebagai cuti.</p>
+        <form id="plan-form" class="plan-form">
+          <label for="plan-leave">Maks cuti dipakai</label>
+          <select id="plan-leave">
+            <option value="0">0 hari</option>
+            <option value="1" selected>1 hari</option>
+            <option value="2">2 hari</option>
+            <option value="3">3 hari</option>
+          </select>
+          <label for="plan-month">Bulan</label>
+          <select id="plan-month">
+            <option value="">Semua bulan</option>
+            <option value="1">Januari</option>
+            <option value="2">Februari</option>
+            <option value="3">Maret</option>
+            <option value="4">April</option>
+            <option value="5">Mei</option>
+            <option value="6">Juni</option>
+            <option value="7">Juli</option>
+            <option value="8">Agustus</option>
+            <option value="9">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+          <button type="submit">Hitung</button>
+        </form>
+        <p id="plan-status" role="status"></p>
+        <ol id="plan-list" class="plan-list"></ol>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Tanya Libur 2027</h2>
+        <p>Asisten ini menjawab dari data SKB di halaman ini: tanggal libur, cuti bersama, dan jatah cuti untuk libur panjang. Tindakan yang tidak bisa dibatalkan diminta konfirmasi dulu.</p>
+        <p class="assistant-note">Pesan Anda dan data halaman ini dikirim ke provider LLM yang Anda pilih di pengaturan di bawah. Anda yang mengonfirmasi sebelum hal yang tidak bisa dibatalkan terjadi.</p>
+        <p id="assistant-status" role="status">Menghubungkan asisten… Jika pesan ini tetap ada, asisten gagal dimuat dan halaman tetap bisa dipakai langsung.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Data: SKB 3 Menteri No. 1205 Tahun 2026, No. 3 Tahun 2026, No. 2 Tahun 2026. Situs ini tidak terafiliasi dengan pemerintah.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+/* Halaman Libur 2027. Gaya sederhana, tanpa dependensi. */
+
+:root {
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d0d7de;
+  --paper: #ffffff;
+  --soft: #f6f8fa;
+  --merah: #b42318;
+  --merah-bg: #fee4e2;
+  --cuti: #7a4b00;
+  --cuti-bg: #fff1c2;
+  --akhir: #0b5cab;
+  --akhir-bg: #e3f0ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px 16px 64px;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1 { font-size: 1.9rem; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+p { margin: 8px 0; }
+a { color: var(--akhir); }
+
+.page-header p { color: var(--muted); }
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.month {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.month h3 { margin: 0 0 8px; font-size: 1rem; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.month-grid .dow { color: var(--muted); font-weight: 600; }
+.month-grid .cell {
+  padding: 4px 0;
+  border-radius: 6px;
+  min-height: 26px;
+}
+.month-grid .cell.libur { background: var(--merah-bg); color: var(--merah); font-weight: 700; }
+.month-grid .cell.cuti { background: var(--cuti-bg); color: var(--cuti); font-weight: 600; }
+.month-grid .cell.weekend { color: var(--akhir); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+.plan-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.plan-form label { font-size: 13px; color: var(--muted); display: block; }
+.plan-form select, .plan-form button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.plan-form button { background: var(--akhir); color: #fff; border-color: var(--akhir); cursor: pointer; }
+
+#plan-status { color: var(--muted); font-size: 14px; }
+
+.plan-list { padding-left: 20px; }
+.plan-list li { margin-bottom: 10px; }
+.plan-list .days { font-weight: 600; }
+.plan-list .note { color: var(--muted); font-size: 14px; }
+
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Gaya asisten, dari templates/assistant.css skill agentify-website. */
+.assistant { margin-top: 48px; }
+
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #0b5cab;
+  --ns-accent: #0b5cab;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+
+.assistant-note { color: var(--muted); font-size: 14px; }
+#assistant-status { color: var(--muted); font-size: 14px; }
+
+/* Dialog konfirmasi dari site.js, di luar #agent-app. */
+dialog.assistant-review {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 480px;
+}
+dialog.assistant-review h2 { margin-top: 0; font-size: 1.1rem; }
+dialog.assistant-review dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+dialog.assistant-review dt { font-weight: 600; }
+dialog.assistant-review dd { margin: 0; }
+dialog.assistant-review button {
+  font: inherit;
+  margin: 12px 8px 0 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--akhir);
+  background: var(--akhir);
+  color: #fff;
+  cursor: pointer;
+}
+dialog.assistant-review button.assistant-decline { background: var(--paper); color: var(--ink); border-color: var(--line); }
